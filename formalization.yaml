@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 886: Erdős–Rosenfeld Divisor Concentration Variants"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of the two solved Erdős–Rosenfeld (1997) variants
+    of Erdős Problem 886, matching `google-deepmind/formal-conjectures` verbatim:
+    (1) `Erdos886.erdos_886.variants.rosenfeld_infinite`, showing that infinitely many positive
+    integers `n` possess at least four divisors in `(n^{1/2}, n^{1/2} + 16 n^{1/4})`; and
+    (2) `Erdos886.erdos_886.variants.rosenfeld_bound`, showing that for every constant `C > 0`,
+    all sufficiently large `n` (in fact all `n ≥ 1`) have at most `1 + C^2` divisors in
+    `[n^{1/2}, n^{1/2} + C n^{1/4}]`. The open Ruzsa conjecture `erdos_886` is not claimed here.
+  authors:
+    - "Markus Pattung"
+  responsible_maintainers:
+    - "Markus Pattung"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A05"
+    - "11N25"
+    - "11N56"
+
+sources:
+  - title: "The factor-difference set of integers"
+    authors:
+      - "Paul Erdős"
+      - "Moshe Rosenfeld"
+    type: "paper"
+    location: "Acta Arithmetica 79 (1997), 353–359"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes both the lower-bound construction of infinitely many integers with four
+      divisors in `(n^{1/2}, n^{1/2} + 16 n^{1/4})` (`Erdos886.erdos_886.variants.rosenfeld_infinite`)
+      and the upper bound `1 + C^2` on the number of divisors in `[n^{1/2}, n^{1/2} + C n^{1/4}]`
+      (`Erdos886.erdos_886.variants.rosenfeld_bound`).
+  - title: "Erdős Problem 886"
+    id: "https://www.erdosproblems.com/886"
+    type: "web discussion"
+    location: "Problem 886"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "editor"
+      - name: "Imre Ruzsa"
+        role: "problem-proposer"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Records Erdős Problem 886 (attributed to Ruzsa) and summarizes the solved
+      Erdős–Rosenfeld (1997) `ε = 1/4` threshold results.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89fa3ccad70e71e864ec31b33ec5810345e/FormalConjectures/ErdosProblems/886.lean"
+    relationship: "builds-on"
+    note: >-
+      Reproduces `Erdos886.Erdos886Divisors`, `Erdos886.erdos_886.variants.rosenfeld_infinite`,
+      and `Erdos886.erdos_886.variants.rosenfeld_bound` verbatim from commit
+      `339eb89fa3ccad70e71e864ec31b33ec5810345e` (where those declarations are `sorry`).
+  - id: "https://github.com/linrock/math-proofs/blob/4a1f92f2aca5f32edb0c681f1e8fdca88b5d9494/erdos-886/Solution.lean"
+    relationship: "independent"
+    note: >-
+      Earlier external Lean 4 formalization linked from `FormalConjectures/ErdosProblems/886.lean`
+      without a Palomar entry; the proofs in this repository were developed independently.
+
+status:
+  scope: >-
+    Proves `Erdos886.erdos_886.variants.rosenfeld_infinite` and
+    `Erdos886.erdos_886.variants.rosenfeld_bound` completely without `sorry` or non-standard
+    axioms. Note that the proof of `rosenfeld_bound` establishes the bound for all `n ≥ 1`, which
+    directly implies the `Filter.atTop` statement. The open conjecture `Erdos886.erdos_886`
+    (for arbitrary `ε > 0`) is excluded and not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Automated Lean 4 formal proof-search pipeline"
+      tool_setup: >-
+        Human-directed AI-assisted proof search and Lean 4 formalization against Mathlib, paired
+        with human-supervised statement-alignment and standard-axiom audits against
+        `google-deepmind/formal-conjectures`.
+      prompting_notes: >-
+        Constructed an explicit degree-8 polynomial witness family
+        `∏_{j ∈ {16,17,18,19,21,22,23,24}} (B + j)` for `rosenfeld_infinite`, and mapped divisors
+        injectively via `d ↦ d + n / d` into `[2 n^{1/2}, 2 n^{1/2} + C^2]` for `rosenfeld_bound`.
+  notes: >-
+    Proofs were generated with AI assistance and packaged and audited by Markus Pattung
+    for exact compatibility with `google-deepmind/formal-conjectures` and Palomar submission rules.
+
+fidelity:
+  divergences: >-
+    None relative to `FormalConjectures/ErdosProblems/886.lean` at commit
+    `339eb89fa3ccad70e71e864ec31b33ec5810345e` (only `FormalConjecturesUtil` imports, attributes,
+    and the open problem `erdos_886` are omitted). As in the upstream file, `rosenfeld_infinite`
+    uses the open interval `(n^{1/2}, n^{1/2} + 16 n^{1/4})` via `Erdos886Divisors`, whereas
+    `rosenfeld_bound` uses the closed interval `[n^{1/2}, n^{1/2} + C n^{1/4}]`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Markus Pattung"
+  notes: >-
+    Statement signatures and definitions were verified for exact syntactic alignment against
+    `FormalConjectures/ErdosProblems/886.lean`, and proofs were packaged into standalone
+    Lean 4.35.0 module-mode files with no `sorry`, `admit`, `native_decide`, or custom axioms.
+
+alignment:
+  namespace: "Erdos886"
+  statements:
+    - source: "Erdős–Rosenfeld (1997), Acta Arith. 79, 353–359 (infinite 4-divisor family)"
+      lean: "Erdos886.erdos_886.variants.rosenfeld_infinite"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/886.lean`."
+    - source: "Erdős–Rosenfeld (1997), Acta Arith. 79, 353–359 (1 + C^2 divisor upper bound)"
+      lean: "Erdos886.erdos_886.variants.rosenfeld_bound"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/ErdosProblems/886.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the problem statements from `google-deepmind/formal-conjectures`
+  and `erdosproblems.com`.
